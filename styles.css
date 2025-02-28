@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+body {
+  color: #ffffff;
+  height: 100vh;
+  overflow: hidden;
+  background-color: transparent;
+  transition: background-image 1s ease;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.left-panel, .right-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background-color 0.5s ease;
+}
+
+.left-panel {
+  flex: 1;
+  background-color: rgba(30, 30, 30, 0.7);
+}
+
+.right-panel {
+  flex: 1;
+  background-color: rgba(45, 45, 45, 0.7);
+}
+
+.clock-container {
+  text-align: center;
+}
+
+.time {
+  font-size: 5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 날짜와 요일 스타일 통합 */
+.date, .day {
+  font-size: 1.65rem !important; /* 3.3rem의 절반 크기로 강제 적용 */
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.date {
+  margin-top: 10px;
+}
+
+.day {
+  margin-bottom: 15px;
+}
+
+/* 기존에 있을 수 있는 충돌하는 스타일 제거 */
+#date, #day {
+  font-size: 1.65rem !important;
+}
+
+.weather-container {
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  backdrop-filter: blur(5px);
+}
+
+.weather-container h2 {
+  margin-bottom: 15px;
+  color: #4fc3f7;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#weather-info, #dust-info {
+  margin-bottom: 20px;
+}
+
+#weather-info div, #dust-info div {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#location {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.good {
+  color: #4caf50;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.moderate {
+  color: #ffeb3b;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.bad {
+  color: #ff9800;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.very-bad {
+  color: #f44336;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 창 드래그 가능하게 설정 */
+.drag-region {
+  -webkit-app-region: drag;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+}
+
+/* ���명도 슬라이더 스타일 */
+.opacity-control {
+  transition: opacity 0.3s ease;
+  opacity: 0.7;
+}
+
+.opacity-control:hover {
+  opacity: 1;
+}
+
+.opacity-control input[type="range"] {
+  -webkit-appearance: none;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  outline: none;
+}
+
+.opacity-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #4fc3f7;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.opacity-control input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #4fc3f7;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+/* 배경 오버레이 스타일 */
+#background-overlay {
+  transition: background-color 0.3s ease;
+}
