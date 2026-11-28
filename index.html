@@ -6,33 +6,23 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <div class="left-panel">
-      <div class="clock-container">
-        <div id="date" class="date">0000년 00월 00일</div>
-        <div id="day" class="day">요일</div>
-        <div id="time" class="time">00:00:00</div>
-      </div>
-    </div>
-    <div class="right-panel">
-      <div class="weather-container">
-        <h2>오늘의 날씨</h2>
-        <div id="weather-info">
-          <div id="location">위치 정보를 가져오는 중...</div>
-          <div id="temperature">온도: --°C</div>
-          <div id="weather-desc">날씨: --</div>
-          <div id="humidity">습도: --%</div>
-        </div>
-        <h2>미세먼지 정보</h2>
-        <div id="dust-info">
-          <div id="pm10">미세먼지(PM10): -- μg/m³</div>
-          <div id="pm25">초미세먼지(PM2.5): -- μg/m³</div>
-          <div id="dust-status">상태: --</div>
-        </div>
-      </div>
+  <!-- 최상단에 타이틀바 추가 -->
+  <div class="titlebar">
+    <div class="drag-region"></div>
+    <div class="window-controls">
+      <button id="minimizeBtn" class="window-control-btn">─</button>
+      <button id="closeBtn" class="window-control-btn">✕</button>
     </div>
   </div>
 
+  <!-- 시계 컨텐츠만 유지 -->
+  <div class="container">
+    <div class="clock-container">
+      <div id="date" class="date">0000년 00월 00일</div>
+      <div id="day" class="day">요일</div>
+      <div id="time" class="time">00:00:00</div>
+    </div>
+  </div>
   <script src="renderer.js"></script>
 </body>
 </html>

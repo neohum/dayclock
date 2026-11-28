@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 15px;
+            background: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            color: white;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .notification-container {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content {
+            flex-grow: 1;
+        }
+
+        .title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .message {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        #stopButton {
+            background: rgba(26, 115, 232, 0.8);
+        }
+
+        #stopButton:hover {
+            background: rgba(21, 87, 176, 0.9);
+        }
+    </style>
+</head>
+<body>
+    <div class="notification-container">
+        <div class="icon">⏰</div>
+        <div class="content">
+            <div class="title">알람</div>
+            <div class="message" id="alarmMessage"></div>
+            <div class="buttons">
+                <button id="stopButton">알람 끄기</button>
+                <button id="snoozeButton">5분 후 다시 알림</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const { ipcRenderer } = require('electron');
+
+        // 알람 메시지 설정
+        ipcRenderer.on('alarm-data', (event, data) => {
+            document.getElementById('alarmMessage').textContent = data.label;
+        });
+
+        // 알람 끄기 버튼
+        document.getElementById('stopButton').addEventListener('click', () => {
+            ipcRenderer.send('stop-alarm');
+        });
+
+        // 다시 알림 버튼
+        document.getElementById('snoozeButton').addEventListener('click', () => {
+            ipcRenderer.send('snooze-alarm');
+        });
+    </script>
+</body>
+</html>
