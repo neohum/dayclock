@@ -54,8 +54,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "3050038+neohum@users.noreply.github.com",
-        "repo": "https://github.com/neohum/dayclock"
+        "owner": "neohum",
+        "repo": "dayclock"
       }
     ]
   },
